@@ -1,0 +1,43 @@
+from typing import Annotated
+
+from typing_extensions import TypedDict
+
+from langgraph.graph import StateGraph, START, END
+from langgraph.graph.message import add_messages
+from IPython.display import Image, display
+
+from state import State
+from nodes.chatbot import chatbot
+
+graph_builder = StateGraph(State)
+
+graph_builder.add_node("chatbot", chatbot)
+
+graph_builder.add_edge(START, "chatbot")
+graph_builder.add_edge("chatbot", END)
+
+graph = graph_builder.compile()
+
+try:
+    display(Image(graph.get_graph().draw_mermaid_png()))
+except Exception as e:
+    print(e)
+
+def stream_graph_updates(user_input: str):
+    for event in graph.stream({ "messages": [{"role": "user", "content": user_input}]}):
+        for value in event.values():
+            print("Assistant:", value["messages"][-1].content)
+
+
+while True:
+    user_input = input("User: ")
+    try:
+        if user_input.lower() in ["quit", "exit", "q"]:
+            print("Goodbye!")
+            break
+        stream_graph_updates(user_input)
+    except Exception as e:
+        user_input = "WHat do you know about LangGraph?"
+        print("User: " + user_input)
+        stream_graph_updates(user_input)
+        break
