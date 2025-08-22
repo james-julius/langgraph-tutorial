@@ -7,5 +7,6 @@ os.environ["OPENAI_API_KEY"] = OPENAI_API_KEY
 
 llm = init_chat_model("openai:gpt-4o-mini")
 
+
 def chatbot(state: State) -> State:
     return {"messages": [llm.invoke(state["messages"])]}

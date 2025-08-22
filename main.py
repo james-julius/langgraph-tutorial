@@ -8,10 +8,12 @@ from IPython.display import Image, display
 
 from state import State
 from nodes.chatbot import chatbot
+from nodes.tool import tool_node
 
 graph_builder = StateGraph(State)
 
 graph_builder.add_node("chatbot", chatbot)
+graph_builder.add_node("tool", tool_node)
 
 graph_builder.add_edge(START, "chatbot")
 graph_builder.add_edge("chatbot", END)
