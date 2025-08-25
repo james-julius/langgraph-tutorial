@@ -3,7 +3,7 @@ from typing import Dict
 
 from fastapi.datastructures import State
 from langchain_core.messages import ToolMessage
-from tools.web_search_tool import web_search_tool
+from tools import all_tools
 
 class BasicToolNode:
     """A node that runs the tools requested in the last AIMessage."""
@@ -28,5 +28,5 @@ class BasicToolNode:
 
 
 tool_node = BasicToolNode(tools=[
-    web_search_tool
+    all_tools
 ])
