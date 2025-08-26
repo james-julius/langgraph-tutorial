@@ -28,9 +28,12 @@ graph = graph_builder.compile(checkpointer=memory)
 display_graph_diagram(graph, export_png=False)
 
 def stream_graph_updates(user_input: str):
-    for event in graph.stream({ "messages": [{"role": "user", "content": user_input}]}):
-        for value in event.values():
-            print("Assistant:", value["messages"][-1].content)
+    for event in graph.stream(
+        { "messages": [{"role": "user", "content": user_input}]},
+        config = {"configurable": {"thread_id": "1"}},
+        stream_mode="values"
+    ):
+        print("Assistant:", event["messages"][-1].content)
 
 
 while True:

@@ -7,9 +7,8 @@ from tools import all_tools
 os.environ["OPENAI_API_KEY"] = OPENAI_API_KEY
 
 llm = init_chat_model("openai:gpt-4o-mini")
-
-llm.bind_tools(all_tools)
+llm_with_tools = llm.bind_tools(all_tools)
 
 
 def chatbot(state: State) -> State:
-    return {"messages": [llm.invoke(state["messages"])]}
+    return {"messages": [llm_with_tools.invoke(state["messages"])]}
