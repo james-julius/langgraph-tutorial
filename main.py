@@ -1,17 +1,12 @@
-from typing import Annotated
-
-from typing_extensions import TypedDict
-
 from langgraph.graph import StateGraph, START, END
-from langgraph.graph.message import add_messages
 from langgraph.prebuilt import ToolNode, tools_condition
-
-from IPython.display import Image, display
-
+from langgraph.checkpoint.memory import InMemorySaver
 from state import State
 from nodes.chatbot import chatbot
 from utils import display_graph_diagram
 from tools import all_tools
+
+memory = InMemorySaver()
 
 graph_builder = StateGraph(State)
 
@@ -27,7 +22,7 @@ graph_builder.add_conditional_edges(
 graph_builder.add_edge("tools", "chatbot")
 graph_builder.add_edge(START, "chatbot")
 
-graph = graph_builder.compile()
+graph = graph_builder.compile(checkpointer=memory)
 
 # Display the graph diagram (set export_png=True to save and open PNG file)
 display_graph_diagram(graph, export_png=False)
