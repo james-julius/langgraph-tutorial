@@ -6,10 +6,10 @@ from utils import display_graph_diagram
 from tools import all_tools
 from typing import TypedDict, Annotated
 from langgraph.types import Command
-from langgraph.graph.message import add_messages
+from langgraph.graph.message import MessagesState
 
 class State(TypedDict):
-    messages: Annotated[list, add_messages]
+    messages: MessagesState
     name: str
     birthday: str
     favourite_food: str
